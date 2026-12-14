@@ -1,0 +1,31 @@
+# Render Blueprint – creates web service + PostgreSQL automatically
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy: New → Blueprint → select this repo
+# Or push to a connected Git repo that already has Blueprint enabled.
+
+services:
+  - type: web
+    name: subway-node
+    runtime: node
+    plan: free                    # change to starter / 0.5c-512mb for paid
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: subway-postgres
+          property: connectionString
+      - key: PGSSLMODE
+        value: require
+
+databases:
+  - name: subway-postgres
+    plan: free                    # free tier (expires after ~30 days) or basic-256mb
+    databaseName: subway
+    user: subway_user

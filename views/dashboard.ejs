@@ -1,0 +1,6 @@
+<%- include('partials/header', {title:'Dashboard'}) %>
+<div class="dash-head"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Welcome, <%= account.name %></h1><p class="muted">Your Subway account at a glance.</p></div><div class="avatar"><%= account.name.slice(0,1).toUpperCase() %></div></div>
+<section class="dash-grid"><article class="balance-card"><div class="balance-top"><span>ACCOUNT BALANCE</span><span class="demo-tag">NOT CONNECTED</span></div><div class="balance">UGX 0</div><p>This migration preview does not hold or process funds.</p></article>
+<article class="detail-card"><span class="detail-label">ACCOUNT STATUS</span><strong class="status"><i></i> Active</strong><span class="detail-label">REGISTERED EMAIL</span><strong><%= account.email %></strong><span class="detail-label">MEMBER SINCE</span><strong><%= new Date(account.created_at).toLocaleDateString('en-UG',{day:'numeric',month:'long',year:'numeric'}) %></strong></article></section>
+<div class="notice"><strong>Features still to migrate</strong><p>The original Laravel system's packages, wallet ledger, deposit and withdrawal integrations, referral system, admin panel and transaction history are not enabled in this Node.js foundation. Do not use this preview to collect payments or promise investment returns.</p></div>
+<%- include('partials/footer') %>

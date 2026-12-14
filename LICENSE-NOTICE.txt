@@ -1,0 +1,1 @@
+This migration foundation is supplied for development and testing. Review the original project's license and all third-party asset licenses before redistributing legacy assets or code.

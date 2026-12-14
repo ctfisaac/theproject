@@ -1,0 +1,10 @@
+<%- include('partials/header', {title:'Create account'}) %>
+<section class="auth-wrap"><div class="auth-card"><div class="eyebrow">GET STARTED</div><h1>Create your account</h1><p class="muted">Set up secure access to the Subway portal.</p>
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+<form method="post" action="/register" class="form"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your name"></label>
+<label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" autocomplete="new-password" required minlength="10" maxlength="128" placeholder="At least 10 characters"></label>
+<button class="button primary full" type="submit">Create account <span>→</span></button></form>
+<p class="switch">Already registered? <a href="/login">Sign in</a></p></div></section>
+<%- include('partials/footer') %>
